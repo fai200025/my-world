@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Universe</title>
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --rose-gold: #e5b3a3;
+            --cream: #fffaf5;
+            --lavender: #967bb6;
+            --deep-rose: #d48166;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: #4a4a4a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 1. HERO & LOCK --- */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--rose-gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .hero-title { color: white; margin-bottom: 20px; font-family: 'Dancing Script'; font-size: 2.5rem; text-align: center; padding: 0 20px; }
+        .hero-sub { color: white; margin-top: 10px; }
+
+        .heart-btn {
+            font-size: 5rem;
+            color: white;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+            border: none;
+            background: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 800px; margin: 0 auto; padding: 50px 20px; text-align: center; }
+        section { padding: 80px 0; border-bottom: 1px solid #eee; opacity: 0; transform: translateY(30px); transition: 1s; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        h2 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--lavender); margin-bottom: 20px; }
+
+        /* --- 2. LOVE METER --- */
+        #love-slider { width: 80%; accent-color: var(--deep-rose); cursor: pointer; }
+        #meter-msg { margin-top: 15px; font-weight: bold; color: var(--deep-rose); height: 24px; }
+
+        /* --- 3. CAROUSEL --- */
+        .carousel { display: flex; overflow-x: auto; gap: 20px; padding: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        .carousel::-webkit-scrollbar { display: none; }
+        .card {
+            min-width: 250px; background: white; padding: 30px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); scroll-snap-align: center;
+        }
+
+        /* --- 4. BOUQUET --- */
+        #garden { height: 150px; position: relative; overflow: hidden; margin-bottom: 20px; border-bottom: 2px solid #eec; }
+        .flower { position: absolute; bottom: 0; font-size: 2rem; animation: grow 0.5s ease-out forwards; }
+        @keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* --- 5. COMPLIMENT --- */
+        #compliment-display { font-style: italic; margin-bottom: 20px; min-height: 24px; font-size: 1.1rem; }
+
+        /* --- 6. THE BIG QUESTION --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+            position: relative;
+            height: 150px; 
+        }
+
+        #no-btn {
+            background: #ccc;
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .btn { padding: 15px 40px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; font-family: 'Poppins'; }
+        .btn-rose { background: var(--deep-rose); color: white; }
+        .btn-lavender { background: var(--lavender); color: white; }
+        .btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+        /* --- 7. TYPEWRITER --- */
+        #letter { font-family: 'Dancing Script', cursive; font-size: 1.5rem; line-height: 1.8; text-align: left; padding: 30px; background: #fff; border-radius: 10px; min-height: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        /* BG Effects */
+        .floating-heart { position: fixed; color: var(--rose-gold); opacity: 0.6; pointer-events: none; z-index: -1; top: 100vh; }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN -->
+    <div id="lock-screen">
+        <h1 class="hero-title">You hold the key to my heart...</h1>
+        <button class="heart-btn" onclick="unlock()">❤️</button>
+        <p class="hero-sub">Click the heart to enter</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <section id="s1">
+            <h2>The Love Meter</h2>
+            <input type="range" id="love-slider" min="0" max="100" value="50">
+            <p id="meter-msg">Slide to measure my love...</p>
+        </section>
+
+        <section id="s3">
+            <h2>Why You?</h2>
+            <div class="carousel">
+                <div class="card"><h3>Your Smile</h3><p>It outshines any star in the galaxy.</p></div>
+                <div class="card"><h3>Your Kindness</h3><p>The way you care for everyone is magic.</p></div>
+                <div class="card"><h3>Your Wit</h3><p>You're the only one who gets my bad jokes.</p></div>
+                <div class="card"><h3>Your Soul</h3><p>Beautiful, deep, and perfectly mine.</p></div>
+            </div>
+            <p style="font-size: 0.8rem; color: #999; margin-top: 10px;">(Scroll sideways to see more)</p>
+        </section>
+
+        <section id="s4">
+            <h2>A Digital Bouquet</h2>
+            <div id="garden"></div>
+            <button class="btn btn-lavender" onclick="addFlower()">Plant a Flower 🌸</button>
+        </section>
+
+        <section id="s5">
+            <h2>A Quick Thought...</h2>
+            <div id="compliment-display">Click the button for a truth!</div>
+            <button class="btn btn-rose" onclick="generateCompliment()">Generate Truth</button>
+        </section>
+
+        <section id="s8">
+            <h2>The Important Question</h2>
+            <p>Will you be my Universe forever?</p>
+            <div class="btn-group">
+                <button id="yes-btn" class="btn btn-rose" onclick="startLetter()">YES!</button>
+                <button id="no-btn" class="btn" onmouseover="moveNo()">No</button>
+            </div>
+        </section>
+
+        <section id="s9">
+            <h2>To My Dearest...</h2>
+            <div id="letter"></div>
+        </section>
+    </div>
+
+    <script>
+        function unlock() {
+            document.getElementById('lock-screen').style.transform = 'translateY(-100%)';
+            revealSections();
+        }
+
+        function revealSections() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('section').forEach(s => observer.observe(s));
+        }
+
+        const slider = document.getElementById('love-slider');
+        const msg = document.getElementById('meter-msg');
+        slider.oninput = function() {
+            if (this.value < 30) msg.innerText = "Wait, let's keep going...";
+            else if (this.value < 70) msg.innerText = "Getting warmer...";
+            else if (this.value < 95) msg.innerText = "Almost there...";
+            else msg.innerText = "ERROR: Love levels exceeding CPU capacity! ⚠️❤️";
+        }
+
+        function addFlower() {
+            const garden = document.getElementById('garden');
+            const flower = document.createElement('span');
+            flower.className = 'flower';
+            flower.innerText = ['🌸', '🌹', '🌷', '🌻', '🌺'][Math.floor(Math.random()*5)];
+            flower.style.left = Math.random() * 90 + '%';
+            garden.appendChild(flower);
+        }
+
+        const compliments = [
+            "Your laugh is my favorite soundtrack.",
+            "You are the CSS to my HTML - you make everything beautiful.",
+            "I love you even when you're being 'hangry'.",
+            "You're smarter than an AI and way prettier.",
+            "My heart does a little skip when I see your name on my phone."
+        ];
+
+        function generateCompliment() {
+            const display = document.getElementById('compliment-display');
+            const randomComp = compliments[Math.floor(Math.random() * compliments.length)];
+            display.innerText = randomComp;
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth < 500 ? 150 : 300) - 150;
+            const y = Math.random() * 100 - 50;
+            
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            const yesBtn = document.getElementById('yes-btn');
+            const currentScale = parseFloat(yesBtn.style.transform.replace('scale(', '')) || 1;
+            yesBtn.style.transform = `scale(${currentScale + 0.1})`;
+        }
+
+        const fullText = "My Love, \n\nWords often fail to describe how much you mean to me. You are my universe, my peace, and my greatest adventure. Thank you for being you, for loving me, and for making every day feel like a dream. I promise to hold your hand through every chapter of our lives. \n\nForever Yours.";
+
+        function startLetter() {
+            document.getElementById('s9').scrollIntoView();
+            let i = 0;
+            const letterDiv = document.getElementById('letter');
+            letterDiv.innerHTML = "";
+
+            function type() {
+                if (i < fullText.length) {
+                    letterDiv.innerHTML += fullText.charAt(i) === '\n' ? '<br>' : fullText.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'fa-solid fa-heart floating-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+
+            let pos = 100;
+            const int = setInterval(() => {
+                pos -= 0.5;
+                heart.style.top = pos + 'vh';
+                if(pos < -10) {
+                    clearInterval(int);
+                    heart.remove();
+                }
+            }, 20);
+        }
+        setInterval(createHeart, 1000);
+    </script>
+</body>
+</html>
